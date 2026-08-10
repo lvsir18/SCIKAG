@@ -1,0 +1,243 @@
+namespace Ricin
+
+Chunk(文本块): EntityType
+    properties:
+        content(内容): Text
+            index: TextAndVector
+
+RicinTypeProtein(Ricin型蛋白): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        proteinName(蛋白名称): Text
+            index: Text
+        uniprotId(UniProt标识符): Text
+            index: Text
+        geneSymbol(基因符号): Text
+            index: Text
+        proteinFamily(蛋白家族): Text
+            index: Text
+        domainArchitecture(结构域组成): Text
+            constraint: MultiValue
+        toxicSubunit(毒性亚基): Text
+        carbohydrateBindingModule(糖结合模块): RicinCBMDomain
+            constraint: MultiValue
+        sourceOrganism(来源生物): Organism
+        biologicalFunction(生物学功能): Text
+            constraint: MultiValue
+
+RicinCBMDomain(Ricin型CBM结构域): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        cbmName(CBM名称): Text
+            index: Text
+        cbmFamily(CBM家族): RicinCBMMFamily
+        structuralClass(结构分类): Text
+            index: Text
+        betaTrefoilFold(beta-三叶草折叠): Text
+            index: Text
+        consensusSequence(共有序列): Text
+        keyResidues(关键残基): Text
+            constraint: MultiValue
+        sugarSpecificity(糖特异性): CarbohydrateLigand
+            constraint: MultiValue
+        bindingAffinity(结合亲和力): Text
+        locatedInProtein(位于蛋白): RicinTypeProtein
+        structuralFeatures(结构特征): Text
+            constraint: MultiValue
+
+RicinCBMMFamily(Ricin型CBM家族): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        familyName(家族名称): Text
+            index: Text
+        familyNumber(家族编号): Text
+            index: Text
+        representativeMembers(代表成员): RicinCBMDomain
+            constraint: MultiValue
+        classificationBasis(分类依据): Text
+            index: Text
+        characteristicFold(特征折叠): Text
+        sequenceMotifs(序列模体): Text
+            constraint: MultiValue
+        relatedFamilies(相关家族): RicinCBMMFamily
+            constraint: MultiValue
+        phylogeneticDistribution(系统分布): Text
+
+CarbohydrateLigand(碳水化合物配体): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        ligandName(配体名称): Text
+            index: Text
+        sugarType(糖类型): Text
+            index: Text
+        chemicalStructure(化学结构): Text
+        bindingSpecificity(结合特异性): Text
+        recognizedBy(被识别于): RicinCBMDomain
+            constraint: MultiValue
+        bindingAffinity(结合亲和力): Text
+        biologicalRole(生物学角色): Text
+
+ToxinDomain(毒素结构域): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        domainName(结构域名称): Text
+            index: Text
+        domainType(结构域类型): Text
+            index: Text
+        mechanismOfAction(作用机制): Text
+        targetMolecule(靶分子): Text
+        locatedInProtein(位于蛋白): RicinTypeProtein
+        enzymaticActivity(酶活性): Text
+
+Organism(生物体): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        scientificName(学名): Text
+            index: Text
+        commonName(常用名): Text
+            index: Text
+        taxonomyId(NCBI分类ID): Text
+            index: Text
+        kingdom(界): Text
+        producesRicin(产生蓖麻毒素): Boolean
+
+ResearchPaper(研究论文): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        title(标题): Text
+            index: Text
+        authors(作者): Text
+            constraint: MultiValue
+        publicationYear(发表年份): Text
+        journal(期刊): Text
+        doi(DOI): Text
+            index: Text
+        studiesRicin(研究蓖麻毒素): Boolean
+        experimentalMethods(实验方法): Text
+            constraint: MultiValue
+
+StructuralStudy(结构研究): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        pdbId(PDB编号): Text
+            index: Text
+        resolution(分辨率): Text
+        method(测定方法): Text
+        studiedProtein(研究对象): RicinTypeProtein
+        domainStructures(结构域结构): Text
+            constraint: MultiValue
+        ligandComplexes(配体复合物): Text
+            constraint: MultiValue
+
+FunctionalStudy(功能研究): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        studyType(研究类型): Text
+            index: Text
+        experimentalSystem(实验系统): Text
+        keyFindings(关键发现): Text
+            constraint: MultiValue
+        publishedIn(发表于): ResearchPaper
+        involves(涉及对象): Text
+            constraint: MultiValue
+
+ToxicologicalData(毒理学数据): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        ld50(LD50值): Text
+            index: Text
+        toxicityMechanism(毒性机制): Text
+        targetCells(靶细胞): Text
+            constraint: MultiValue
+        medicalImplications(医学意义): Text
+            constraint: MultiValue
+        source(数据来源): ResearchPaper
+
+MedicalApplication(医学应用): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        applicationType(应用类型): Text
+            index: Text
+        targetDisease(靶向疾病): Text
+        mechanism(作用机制): Text
+        developmentStage(开发阶段): Text
+        basedOnRicin(基于蓖麻毒素): Boolean
+
+EvolutionaryStudy(进化研究): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        studyFocus(研究重点): Text
+            index: Text
+        evolutionaryOrigin(进化起源): Text
+        phylogeneticAnalysis(系统分析): Text
+        conservedFeatures(保守特征): Text
+            constraint: MultiValue
+        publishedIn(发表于): ResearchPaper
+
+Database(数据库): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        dbName(数据库名称): Text
+            index: Text
+        dbUrl(数据库网址): Text
+        containsRicinData(包含蓖麻毒素数据): Boolean
+        dataType(数据类型): Text
+            constraint: MultiValue
+
+ExperimentalMethod(实验方法): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        methodName(方法名称): Text
+            index: Text
+        methodType(方法类型): Text
+        usedInRicinStudy(用于蓖麻毒素研究): Boolean
+        principle(原理): Text
+
+Others(其他): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text

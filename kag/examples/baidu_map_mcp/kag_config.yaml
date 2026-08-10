@@ -1,0 +1,32 @@
+#------------project configuration start----------------#
+
+chat_llm: &chat_llm
+  type: maas
+  base_url: "YOUR_API_BASE_URL"
+  api_key: "YOUR_API_KEY"
+  model: qwen2.5-72b-instruct
+
+ollama_llm: &ollama_llm
+  type: ollama
+  model: qwen2.5:0.5b
+
+
+mcp_executor:
+  type: mcp_executor
+  store_path: ./map.py
+  name: baidu_map_mcp
+  description: Baidu Maps MCP, which covers geocoding, reverse geocoding, place search, route planning, and more, enables capabilities such as finding nearby places and planning travel routes.
+  env:
+    BAIDU_MAPS_API_KEY: "YOUR_API_KEY"
+  llm: *chat_llm
+
+
+log:
+  level: INFO
+project:
+  biz_scene: default
+  host_addr: "YOUR_OPENSPG_HOST_ADDR"
+  id: "YOUR_OPENSPG_PROJECT_ID"
+  language: zh
+  namespace: "YOUR_OPENSPG_PROJECT_NAMESPACE"
+

@@ -1,0 +1,66 @@
+/*.whl
+/*.egg-info/
+/build/
+# *.json
+*.jsonl
+# *.csv
+#*.txt
+*.log
+*.out
+*.key
+*.jc
+*.pyc
+/dist
+.vscode/
+.idea/
+.venv/
+__pycache__/
+.DS_Store
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Local databases, checkpoints, and generated evaluation output
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+/kag/examples/**/ckpt/
+/kag/examples/**/*_ckpt/
+/kag/examples/**/hotpotqa_res_*.json
+/kag/examples/**/hotpotqa_metrics_*.json
+
+# SCIKAG biological corpora and derived datasets. Keep schemas, prompts,
+# builders, solvers, and utility scripts under these projects versioned.
+/kag/examples/CAZy/**/data/
+/kag/examples/cbm/**/data/
+/kag/examples/Ricin/**/data/
+/kag/examples/Test/**/data/
+/kag/examples/CAZy/**/raw_pdfs/
+/kag/examples/cbm/**/raw_pdfs/
+/kag/examples/Ricin/**/raw_pdfs/
+/kag/examples/Test/**/raw_pdfs/
+/kag/examples/CAZy/**/full_batches/
+/kag/examples/cbm/**/full_batches/
+/kag/examples/Ricin/**/full_batches/
+/kag/examples/Test/**/full_batches/
+/kag/examples/CAZy/**/*.pdf
+/kag/examples/cbm/**/*.pdf
+/kag/examples/Ricin/**/*.pdf
+/kag/examples/Test/**/*.pdf
+/kag/examples/Test/**/ckpt/
+/kag/examples/Test/**/*_ckpt/
+/kag/examples/Test/**/hotpotqa_res_*.json
+/kag/examples/Test/**/hotpotqa_metrics_*.json

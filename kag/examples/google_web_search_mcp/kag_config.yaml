@@ -1,0 +1,23 @@
+#------------project configuration start----------------#
+chat_llm: &chat_llm
+  type: maas
+  base_url: "YOUR_API_BASE_URL"
+  api_key: "YOUR_API_KEY"
+  model: qwen-max-latest
+
+mcp_executor:
+  type: mcp_executor
+  store_path: ./google_web_search_server.py
+  name: mcp-server-web-search
+  description: Web search mcp, which provides an interface tool for searching the entire web by google
+  llm: *chat_llm
+
+
+log:
+  level: INFO
+project:
+  biz_scene: default
+  host_addr: "YOUR_OPENSPG_HOST_ADDR"
+  id: "YOUR_OPENSPG_PROJECT_ID"
+  language: zh
+  namespace: "YOUR_OPENSPG_PROJECT_NAMESPACE"

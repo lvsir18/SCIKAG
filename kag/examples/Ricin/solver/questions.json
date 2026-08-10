@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Ricin-type β-trefoil lectin domain 在 CBM13 与 CBM92 家族中是否存在保守的糖结合位点，其三维结构差异如何影响对不同糖配体（如 Gal/GalNAc）的特异性与亲和力？",
+    "answer": "评估的标准答案"
+  },{
+    "question": "Ricin B-like lectins 在植物、真菌和细菌中的分布与系统发育关系如何？CBM13 与 CBM92 是否来源于共同的祖先 β-trefoil lectin 域，还是经历了趋同进化？",
+    "answer": "评估的标准答案"
+  },{
+    "question": "Ricin B-like lectin 域在多结构域蛋白中（如与催化酶或毒素结构域共存）时，其结构域排列方式如何影响蛋白的细胞定位、底物识别或生物学功能？",
+    "answer": "评估的标准答案"
+  },{
+    "question": "能否基于序列保守性、结构特征和机器学习方法，准确区分具有毒性功能的 Ricin B-like lectins 与仅作为碳水化合物结合模块（CBM13/CBM92）的非毒性蛋白？",
+    "answer": "评估的标准答案"
+  },{
+    "question": "在不涉及毒性功能的前提下，Ricin-type β-trefoil lectin domain 是否可通过理性设计或定向进化，用于开发高特异性的糖识别探针或生物材料中的糖结合模块？",
+    "answer": "评估的标准答案"
+  }
+]

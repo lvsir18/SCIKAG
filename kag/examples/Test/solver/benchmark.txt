@@ -1,0 +1,6 @@
+
+recall: {'hit3': 0.0, 'hit5': 0.0, 'hitall': 0.0}	processNum: 5	em: 0.0	f1: 0.007595927964024053	answer_similarity: 0.0	LLM-Accuracy: 1.0	cost: 282.1010892391205	task_name: hotpotqa	
+processNum: 0	cost: 0.007322788238525391	task_name: hotpotqa	
+processNum: 0	cost: 0.007513523101806641	task_name: hotpotqa	
+processNum: 0	cost: 0.007508516311645508	task_name: hotpotqa	
+processNum: 0	cost: 101.57512712478638	task_name: hotpotqa	

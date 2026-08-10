@@ -1,0 +1,153 @@
+namespace cbm
+Chunk(文本块): EntityType
+    properties:
+        content(内容): Text
+            index: TextAndVector
+
+CarbohydrateBindingModule(CBM模块): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        cbmId(标准标识符): Text
+            index: Text
+        family(所属家族): CBMMFamily
+            constraint: MultiValue
+        structuralClass(结构分类): Text
+            index: Text
+        consensusSequence(共有序列): Text
+        keyResidues(关键残基): Text
+            index: Text
+        bindsTo(结合底物): CarbohydratePolymer
+            constraint: MultiValue
+        foundIn(存在于): Protein
+            constraint: MultiValue
+
+CBMMFamily(CBM家族): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        familyNumber(家族编号): Text
+            index: Text
+        familyName(家族名称): Text
+            index: Text
+        representativeCBM(代表CBM): CarbohydrateBindingModule
+        classificationBasis(分类依据): Text
+            index: Text
+        characteristicFold(特征折叠结构): Text
+        relatedFamilies(相关家族): CBMMFamily
+            constraint: MultiValue
+
+CarbohydratePolymer(碳水化合物聚合物): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        name(名称): Text
+            index: Text
+        type(类型): Text
+            index: Text
+        chemicalStructure(化学结构描述): Text
+        source(天然来源): Text
+            index: Text
+        specificityFor(被特异性结合): CarbohydrateBindingModule
+            constraint: MultiValue
+
+Protein(蛋白质): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        name(名称): Text
+            index: Text
+        uniprotId(UniProt标识符): Text
+            index: Text
+        ecNumber(EC编号): Text
+            index: Text
+        function(蛋白质功能): Text
+            index: Text
+        containsDomains(包含结构域): CarbohydrateBindingModule
+            constraint: MultiValue
+        sourceOrganism(来源生物): Organism
+
+Organism(生物体): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        scientificName(学名): Text
+            index: Text
+        taxonomyId(NCBI分类ID): Text
+            index: Text
+        kingdom(界): Text
+        strainOrVariant(菌株变种): Text
+            index: Text
+
+ResearchPaper(研究论文): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        title(标题): Text
+            index: Text
+        authors(作者): Text
+            constraint: MultiValue
+        publicationYear(发表年份): Text
+        journal(期刊): Text
+        doi(DOI): Text
+            index: Text
+        studies(研究内容): Text
+            constraint: MultiValue
+
+ScientificDiscovery(科学发现): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        discoveryTitle(发现标题): Text
+            index: Text
+        date(时间): Text
+        publishedIn(发表于): ResearchPaper
+        discoveredBy(发现者团队): Text
+            constraint: MultiValue
+        involves(涉及对象): Text
+            constraint: MultiValue
+        significance(意义): Text
+
+Application(应用领域): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        field(领域): Text
+            index: Text
+        utilizes(利用的技术分子): Text
+            constraint: MultiValue
+
+ExperimentalMethod(实验方法): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        methodName(方法名称): Text
+            index: Text
+        principle(原理): Text
+        usedToCharacterize(用于表征): Text
+            constraint: MultiValue
+
+Others(其他): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text

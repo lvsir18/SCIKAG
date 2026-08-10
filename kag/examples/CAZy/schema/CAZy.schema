@@ -1,0 +1,187 @@
+namespace CAZy
+
+Chunk(文本块): EntityType
+    properties:
+        content(内容): Text
+            index: TextAndVector
+
+CAZyFamily(CAZy家族): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        familyId(家族编号): Text
+            index: Text
+        familyName(家族名称): Text
+            index: Text
+        familyType(家族类型): Text
+            index: Text
+        catalyticMechanism(催化机制): Text
+            index: Text
+        conservedMotifs(保守基序): Text
+            constraint: MultiValue
+        representativeEnzyme(代表酶): Enzyme
+        classificationBasis(分类依据): Text
+            index: Text
+
+Enzyme(酶): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        enzymeName(酶名称): Text
+            index: Text
+        ecNumber(EC编号): Text
+            index: Text
+        uniprotId(UniProt标识符): Text
+            index: Text
+        geneName(基因名称): Text
+            index: Text
+        belongsToFamily(属于家族): CAZyFamily
+            constraint: MultiValue
+        catalyticResidues(催化残基): Text
+            constraint: MultiValue
+        substrateSpecificity(底物特异性): Substrate
+            constraint: MultiValue
+        sourceOrganism(来源生物): Organism
+        structurePDB(结构PDB编号): Text
+            index: Text
+
+Substrate(底物): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        substrateName(底物名称): Text
+            index: Text
+        substrateType(底物类型): Text
+            index: Text
+        chemicalStructure(化学结构): Text
+        donorAcceptorRole(供体受体角色): Text
+            index: Text
+        recognizedBy(被识别于): Enzyme
+            constraint: MultiValue
+
+CatalyticResidue(催化残基): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        residuePosition(残基位置): Text
+            index: Text
+        residueType(残基类型): Text
+            index: Text
+        conservedIn(保守于): CAZyFamily
+            constraint: MultiValue
+        functionalRole(功能角色): Text
+            index: Text
+        partOfMotif(属于基序): Text
+            index: Text
+        locatedIn(位于): Enzyme
+
+Organism(生物体): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        scientificName(学名): Text
+            index: Text
+        taxonomyId(NCBI分类ID): Text
+            index: Text
+        kingdom(界): Text
+        strainOrVariant(菌株变种): Text
+            index: Text
+
+ResearchPaper(研究论文): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
+        title(标题): Text
+            index: Text
+        authors(作者): Text
+            constraint: MultiValue
+        publicationYear(发表年份): Text
+        journal(期刊): Text
+        doi(DOI): Text
+            index: Text
+        studies(研究内容): Text
+            constraint: MultiValue
+
+CatalyticMechanism(催化机制): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        mechanismName(机制名称): Text
+            index: Text
+        mechanismType(机制类型): Text
+            index: Text
+        characteristicFeatures(特征): Text
+            constraint: MultiValue
+        exemplifiedBy(例证): Enzyme
+            constraint: MultiValue
+
+ProteinStructure(蛋白质结构): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        pdbId(PDB编号): Text
+            index: Text
+        resolution(分辨率): Text
+        method(测定方法): Text
+        ofProtein(对应蛋白质): Enzyme
+        structuralFeatures(结构特征): Text
+            constraint: MultiValue
+
+ExperimentalMethod(实验方法): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        methodName(方法名称): Text
+            index: Text
+        principle(原理): Text
+        usedToCharacterize(用于表征): Text
+            constraint: MultiValue
+
+Application(应用领域): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        applicationField(应用领域): Text
+            index: Text
+        utilizes(利用的酶): Enzyme
+            constraint: MultiValue
+        description(应用描述): Text
+
+Database(数据库): EntityType
+    properties:
+        desc(描述): Text
+            index: Text
+        semanticType(语义类型): Text
+            index: Text
+        dbName(数据库名称): Text
+            index: Text
+        dbUrl(数据库网址): Text
+        contains(包含内容): Text
+            constraint: MultiValue
+
+Others(其他): EntityType
+    properties:
+        desc(描述): Text
+            index: TextAndVector
+        semanticType(语义类型): Text
+            index: Text
