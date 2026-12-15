@@ -1,4 +1,11 @@
 <p align="center">
+  <a href="https://www.tencentcloud.com/act/pro/cps?intl_cps_key=2f4a8cf72cac09dbb3628515d50f836e" target="_blank" rel="sponsored noopener noreferrer">
+    <img src="https://lvsir18.github.io/assets/img/tencent-cloud-promo-en.svg" width="100%" alt="Sponsored: Tencent Cloud International limited-time offer — Lighthouse, CVM cloud servers and databases from $1.68/mo">
+  </a>
+</p>
+<p align="center"><sub>Sponsored</sub> · <strong><a href="https://www.tencentcloud.com/act/pro/cps?intl_cps_key=2f4a8cf72cac09dbb3628515d50f836e" target="_blank" rel="sponsored noopener noreferrer">Tencent Cloud International: Lighthouse, CVM and cloud databases from $1.68/mo →</a></strong></p>
+
+<p align="center">
   <img src="./_static/images/scikag-banner.svg" width="100%" alt="SCIKAG — Knowledge-augmented question answering for biological science">
 </p>
 
